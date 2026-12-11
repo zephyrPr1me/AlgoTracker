@@ -1,4 +1,4 @@
-#Algo Tracker
+## Algo Tracker
 
 Dashboard for tracking competitive programming progress across LeetCode, Codewars, and Codeforces.
 
