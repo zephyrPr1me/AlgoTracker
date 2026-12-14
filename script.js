@@ -439,8 +439,13 @@ function renderTaskRows(list, platform) {
   }
   return list.map((task, i) => {
     const diffClass = getDifficultyClass(task.difficulty, platform);
-    const status = getStatusInfo(task.status);
-    const next = STATUSES[(STATUSES.indexOf(task.status) + 1) % STATUSES.length];
+    const statusMeta = { pending: 'Pending', 'in-progress': 'In Progress', done: 'Done' };
+    const statusMenu = Object.entries(statusMeta).map(([value, label]) => `
+      <button type="button" role="menuitem" data-action="set-status"
+              data-id="${escHtml(task.id)}" data-status="${value}"
+              class="status-option status-${value}${value === task.status ? ' is-current' : ''}">
+        <span class="status-dot"></span>${label}
+      </button>`).join('');
     return `
       <tr class="task-row">
         <td class="px-5 py-3.5 text-muted font-mono text-xs">${i + 1}</td>
@@ -459,14 +464,18 @@ function renderTaskRows(list, platform) {
           <div class="flex flex-wrap gap-1">${task.tags.map(t => `<span class="tag-pill">${escHtml(t)}</span>`).join('')}</div>
         </td>
         <td class="px-5 py-3.5">
-          <span class="${status.cls} px-2 py-0.5 text-xs font-mono whitespace-nowrap">${status.label}</span>
+          <div class="status-dropdown">
+            <button type="button" data-action="toggle-status-menu"
+                    class="status-pill status-${task.status}"
+                    aria-haspopup="menu" aria-expanded="false">
+              <span class="status-dot"></span>${statusMeta[task.status]}
+              <i data-lucide="chevron-down" class="status-chevron"></i>
+            </button>
+            <div class="status-menu" role="menu">${statusMenu}</div>
+          </div>
         </td>
         <td class="px-5 py-3.5">
           <div class="flex items-center gap-1">
-            <button data-action="cycle-status" data-id="${escHtml(task.id)}"
-                    class="p-1.5 text-muted hover:text-accent" title="Status → ${next}">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            </button>
             <button data-action="delete-task" data-id="${escHtml(task.id)}"
                     class="p-1.5 text-muted hover:text-red-400" title="Delete">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -486,12 +495,6 @@ function getDifficultyClass(difficulty, platform) {
   return platform === 'codewars' ? 'badge-kyu' : 'badge-rating';
 }
 
-function getStatusInfo(status) {
-  if (status === 'done') return { cls: 'badge-done', label: '✓ Done' };
-  if (status === 'in-progress') return { cls: 'badge-in-progress', label: '⟳ In Progress' };
-  return { cls: 'badge-pending', label: '○ Pending' };
-}
-
 // ── CRUD ─────────────────────────────────────────────────
 
 function rerenderCurrentTab() {
@@ -499,13 +502,38 @@ function rerenderCurrentTab() {
   else if (currentTab in PLATFORM_CONFIG) applyFilters(currentTab); // keeps filters + controls
 }
 
-function cycleTaskStatus(id) {
+function setTaskStatus(id, status) {
+  if (!STATUSES.includes(status)) return;
   const task = tasks.find(t => t.id === id);
-  if (!task) return;
-  task.status = STATUSES[(STATUSES.indexOf(task.status) + 1) % STATUSES.length];
+  if (!task || task.status === status) return;
+  task.status = status;
   persist(tasks);
   updateTotalSolved();
   rerenderCurrentTab();
+}
+
+function closeStatusMenus() {
+  document.querySelectorAll('.status-dropdown.open').forEach(d => {
+    d.classList.remove('open');
+    d.querySelector('[data-action="toggle-status-menu"]')?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function toggleStatusMenu(btn) {
+  const dropdown = btn.closest('.status-dropdown');
+  const isOpen = dropdown.classList.contains('open');
+  closeStatusMenus();
+  if (isOpen) return;
+  dropdown.classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+
+  const menu = dropdown.querySelector('.status-menu');
+  const rect = btn.getBoundingClientRect();
+  const left = Math.min(rect.left, window.innerWidth - menu.offsetWidth - 8);
+  menu.style.top = `${rect.bottom + 4}px`;
+  menu.style.left = `${Math.max(8, left)}px`;
+
+  dropdown.querySelector('.status-option')?.focus();
 }
 
 function deleteTask(id) {
@@ -681,10 +709,21 @@ function initApp() {
   $('content-area').addEventListener('click', e => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
-    if (btn.dataset.action === 'cycle-status') cycleTaskStatus(btn.dataset.id);
-    else if (btn.dataset.action === 'delete-task') deleteTask(btn.dataset.id);
+    if (btn.dataset.action === 'delete-task') deleteTask(btn.dataset.id);
     else if (btn.dataset.action === 'faq-toggle') toggleFaq(btn);
+    else if (btn.dataset.action === 'toggle-status-menu') toggleStatusMenu(btn);
+    else if (btn.dataset.action === 'set-status') {
+      closeStatusMenus();
+      setTaskStatus(btn.dataset.id, btn.dataset.status);
+    }
   });
+
+  // Close any open status menu when clicking outside of one.
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.status-dropdown')) closeStatusMenus();
+  });
+  window.addEventListener('scroll', closeStatusMenus, true);
+  window.addEventListener('resize', closeStatusMenus);
 
   // Modal wiring.
   const modal = $('task-modal');
@@ -692,6 +731,7 @@ function initApp() {
   $('close-modal').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeStatusMenus();
     if (e.key === 'Escape' && modal.classList.contains('modal-visible')) closeModal();
   });
   modal.addEventListener('keydown', e => {   // focus trap
