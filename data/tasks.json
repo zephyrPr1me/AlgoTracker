@@ -1,0 +1,940 @@
+[
+  {
+    "id": "lc-1",
+    "platform": "leetcode",
+    "title": "Two Sum",
+    "link": "https://leetcode.com/problems/two-sum/",
+    "difficulty": "Easy",
+    "tags": [
+      "Array",
+      "Hash Table"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-10"
+  },
+  {
+    "id": "lc-2",
+    "platform": "leetcode",
+    "title": "Best Time to Buy and Sell Stock",
+    "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "difficulty": "Easy",
+    "tags": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-11"
+  },
+  {
+    "id": "lc-3",
+    "platform": "leetcode",
+    "title": "Contains Duplicate",
+    "link": "https://leetcode.com/problems/contains-duplicate/",
+    "difficulty": "Easy",
+    "tags": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-12"
+  },
+  {
+    "id": "lc-4",
+    "platform": "leetcode",
+    "title": "Product of Array Except Self",
+    "link": "https://leetcode.com/problems/product-of-array-except-self/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-13"
+  },
+  {
+    "id": "lc-5",
+    "platform": "leetcode",
+    "title": "Maximum Subarray",
+    "link": "https://leetcode.com/problems/maximum-subarray/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Dynamic Programming",
+      "Divide and Conquer"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-14"
+  },
+  {
+    "id": "lc-6",
+    "platform": "leetcode",
+    "title": "Group Anagrams",
+    "link": "https://leetcode.com/problems/group-anagrams/",
+    "difficulty": "Medium",
+    "tags": [
+      "String",
+      "Hash Table",
+      "Sorting"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-15"
+  },
+  {
+    "id": "lc-7",
+    "platform": "leetcode",
+    "title": "Top K Frequent Elements",
+    "link": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Hash Table",
+      "Heap",
+      "Bucket Sort"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-16"
+  },
+  {
+    "id": "lc-8",
+    "platform": "leetcode",
+    "title": "Valid Palindrome",
+    "link": "https://leetcode.com/problems/valid-palindrome/",
+    "difficulty": "Easy",
+    "tags": [
+      "String",
+      "Two Pointers"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-17"
+  },
+  {
+    "id": "lc-9",
+    "platform": "leetcode",
+    "title": "3Sum",
+    "link": "https://leetcode.com/problems/3sum/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-18"
+  },
+  {
+    "id": "lc-10",
+    "platform": "leetcode",
+    "title": "Container With Most Water",
+    "link": "https://leetcode.com/problems/container-with-most-water/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Two Pointers",
+      "Greedy"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-19"
+  },
+  {
+    "id": "lc-11",
+    "platform": "leetcode",
+    "title": "Longest Substring Without Repeating Characters",
+    "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "difficulty": "Medium",
+    "tags": [
+      "String",
+      "Sliding Window",
+      "Hash Table"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-20"
+  },
+  {
+    "id": "lc-12",
+    "platform": "leetcode",
+    "title": "Minimum Window Substring",
+    "link": "https://leetcode.com/problems/minimum-window-substring/",
+    "difficulty": "Hard",
+    "tags": [
+      "String",
+      "Sliding Window",
+      "Hash Table"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-21"
+  },
+  {
+    "id": "lc-13",
+    "platform": "leetcode",
+    "title": "Longest Repeating Character Replacement",
+    "link": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "difficulty": "Medium",
+    "tags": [
+      "String",
+      "Sliding Window"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-22"
+  },
+  {
+    "id": "lc-14",
+    "platform": "leetcode",
+    "title": "Binary Search",
+    "link": "https://leetcode.com/problems/binary-search/",
+    "difficulty": "Easy",
+    "tags": [
+      "Array",
+      "Binary Search"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-23"
+  },
+  {
+    "id": "lc-15",
+    "platform": "leetcode",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Binary Search"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-24"
+  },
+  {
+    "id": "lc-16",
+    "platform": "leetcode",
+    "title": "Search in Rotated Sorted Array",
+    "link": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "difficulty": "Medium",
+    "tags": [
+      "Array",
+      "Binary Search"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-25"
+  },
+  {
+    "id": "lc-17",
+    "platform": "leetcode",
+    "title": "Reverse Linked List",
+    "link": "https://leetcode.com/problems/reverse-linked-list/",
+    "difficulty": "Easy",
+    "tags": [
+      "Linked List",
+      "Recursion"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-26"
+  },
+  {
+    "id": "lc-18",
+    "platform": "leetcode",
+    "title": "Merge Two Sorted Lists",
+    "link": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "difficulty": "Easy",
+    "tags": [
+      "Linked List",
+      "Recursion"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-27"
+  },
+  {
+    "id": "lc-19",
+    "platform": "leetcode",
+    "title": "Reorder List",
+    "link": "https://leetcode.com/problems/reorder-list/",
+    "difficulty": "Medium",
+    "tags": [
+      "Linked List",
+      "Two Pointers",
+      "Stack"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-28"
+  },
+  {
+    "id": "lc-20",
+    "platform": "leetcode",
+    "title": "Linked List Cycle",
+    "link": "https://leetcode.com/problems/linked-list-cycle/",
+    "difficulty": "Easy",
+    "tags": [
+      "Linked List",
+      "Hash Table",
+      "Two Pointers"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-29"
+  },
+  {
+    "id": "lc-21",
+    "platform": "leetcode",
+    "title": "Invert Binary Tree",
+    "link": "https://leetcode.com/problems/invert-binary-tree/",
+    "difficulty": "Easy",
+    "tags": [
+      "Tree",
+      "DFS",
+      "BFS"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-01"
+  },
+  {
+    "id": "lc-22",
+    "platform": "leetcode",
+    "title": "Maximum Depth of Binary Tree",
+    "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "difficulty": "Easy",
+    "tags": [
+      "Tree",
+      "DFS",
+      "BFS",
+      "Recursion"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-02"
+  },
+  {
+    "id": "lc-23",
+    "platform": "leetcode",
+    "title": "Lowest Common Ancestor of BST",
+    "link": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "difficulty": "Medium",
+    "tags": [
+      "Tree",
+      "DFS",
+      "BST"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-03"
+  },
+  {
+    "id": "lc-24",
+    "platform": "leetcode",
+    "title": "Binary Tree Level Order Traversal",
+    "link": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+    "difficulty": "Medium",
+    "tags": [
+      "Tree",
+      "BFS"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-04"
+  },
+  {
+    "id": "lc-25",
+    "platform": "leetcode",
+    "title": "Validate Binary Search Tree",
+    "link": "https://leetcode.com/problems/validate-binary-search-tree/",
+    "difficulty": "Medium",
+    "tags": [
+      "Tree",
+      "DFS",
+      "BST"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-05"
+  },
+  {
+    "id": "lc-26",
+    "platform": "leetcode",
+    "title": "Climbing Stairs",
+    "link": "https://leetcode.com/problems/climbing-stairs/",
+    "difficulty": "Easy",
+    "tags": [
+      "Dynamic Programming",
+      "Math",
+      "Memoization"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-06"
+  },
+  {
+    "id": "lc-27",
+    "platform": "leetcode",
+    "title": "Coin Change",
+    "link": "https://leetcode.com/problems/coin-change/",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "BFS"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-07"
+  },
+  {
+    "id": "lc-28",
+    "platform": "leetcode",
+    "title": "Longest Increasing Subsequence",
+    "link": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "difficulty": "Medium",
+    "tags": [
+      "Dynamic Programming",
+      "Binary Search"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-08"
+  },
+  {
+    "id": "lc-29",
+    "platform": "leetcode",
+    "title": "Number of Islands",
+    "link": "https://leetcode.com/problems/number-of-islands/",
+    "difficulty": "Medium",
+    "tags": [
+      "Graph",
+      "DFS",
+      "BFS",
+      "Union Find"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-09"
+  },
+  {
+    "id": "lc-30",
+    "platform": "leetcode",
+    "title": "Clone Graph",
+    "link": "https://leetcode.com/problems/clone-graph/",
+    "difficulty": "Medium",
+    "tags": [
+      "Graph",
+      "DFS",
+      "BFS",
+      "Hash Table"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-02-10"
+  },
+  {
+    "id": "cw-1",
+    "platform": "codewars",
+    "title": "Even or Odd",
+    "link": "https://www.codewars.com/kata/53da3dbb4a5168369a0000fe",
+    "difficulty": "8 kyu",
+    "tags": [
+      "Fundamentals",
+      "Math"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-10"
+  },
+  {
+    "id": "cw-2",
+    "platform": "codewars",
+    "title": "Sum of Positive",
+    "link": "https://www.codewars.com/kata/5715eaedb436cf5606000381",
+    "difficulty": "8 kyu",
+    "tags": [
+      "Fundamentals",
+      "Arrays"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-11"
+  },
+  {
+    "id": "cw-3",
+    "platform": "codewars",
+    "title": "Counting sheep...",
+    "link": "https://www.codewars.com/kata/54edbc7200b811e956000556",
+    "difficulty": "8 kyu",
+    "tags": [
+      "Fundamentals",
+      "Arrays"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-12"
+  },
+  {
+    "id": "cw-4",
+    "platform": "codewars",
+    "title": "Reversed Strings",
+    "link": "https://www.codewars.com/kata/5168bb5dfe9a00b126000018",
+    "difficulty": "8 kyu",
+    "tags": [
+      "Fundamentals",
+      "Strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-13"
+  },
+  {
+    "id": "cw-5",
+    "platform": "codewars",
+    "title": "Convert a Number to a String!",
+    "link": "https://www.codewars.com/kata/5265326f5fda8eb1160004c8",
+    "difficulty": "8 kyu",
+    "tags": [
+      "Fundamentals",
+      "Type Casting"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-14"
+  },
+  {
+    "id": "cw-6",
+    "platform": "codewars",
+    "title": "You only need one - Beginner",
+    "link": "https://www.codewars.com/kata/57cc975ed542d3148f00015b",
+    "difficulty": "8 kyu",
+    "tags": [
+      "Fundamentals",
+      "Arrays"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-15"
+  },
+  {
+    "id": "cw-7",
+    "platform": "codewars",
+    "title": "Isograms",
+    "link": "https://www.codewars.com/kata/54ba84be607a92aa900000f1",
+    "difficulty": "7 kyu",
+    "tags": [
+      "Strings",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-16"
+  },
+  {
+    "id": "cw-8",
+    "platform": "codewars",
+    "title": "Disemvowel Trolls",
+    "link": "https://www.codewars.com/kata/52fba66badcd10859f00097e",
+    "difficulty": "7 kyu",
+    "tags": [
+      "Strings",
+      "Fundamentals"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-17"
+  },
+  {
+    "id": "cw-9",
+    "platform": "codewars",
+    "title": "Highest and Lowest",
+    "link": "https://www.codewars.com/kata/554b4ac871d6813a03000035",
+    "difficulty": "7 kyu",
+    "tags": [
+      "Fundamentals",
+      "Strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-18"
+  },
+  {
+    "id": "cw-10",
+    "platform": "codewars",
+    "title": "Sum of two lowest positive integers",
+    "link": "https://www.codewars.com/kata/558fc85d8fd1938afb000014",
+    "difficulty": "7 kyu",
+    "tags": [
+      "Fundamentals",
+      "Sorting",
+      "Arrays"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-19"
+  },
+  {
+    "id": "cw-11",
+    "platform": "codewars",
+    "title": "Stop gninnipS My sdroW!",
+    "link": "https://www.codewars.com/kata/5264d2b162488dc400000001",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Strings",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-20"
+  },
+  {
+    "id": "cw-12",
+    "platform": "codewars",
+    "title": "Persistent Bugger",
+    "link": "https://www.codewars.com/kata/55bf01e5a717a0d57e0000ec",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Math",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-21"
+  },
+  {
+    "id": "cw-13",
+    "platform": "codewars",
+    "title": "Find the unique number",
+    "link": "https://www.codewars.com/kata/585d7d5adb20cf33cb000235",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Arrays",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-22"
+  },
+  {
+    "id": "cw-14",
+    "platform": "codewars",
+    "title": "Which are in?",
+    "link": "https://www.codewars.com/kata/550554fd08b86f84fe000a58",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Strings",
+      "Arrays",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-23"
+  },
+  {
+    "id": "cw-15",
+    "platform": "codewars",
+    "title": "Count characters in your string",
+    "link": "https://www.codewars.com/kata/52efefcbcdf57161d4000091",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Strings",
+      "Algorithms",
+      "Hash Tables"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-24"
+  },
+  {
+    "id": "cw-16",
+    "platform": "codewars",
+    "title": "Highest Scoring Word",
+    "link": "https://www.codewars.com/kata/57eb8fcdf670e99d9b000272",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Strings",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-25"
+  },
+  {
+    "id": "cw-17",
+    "platform": "codewars",
+    "title": "Valid Braces",
+    "link": "https://www.codewars.com/kata/5277c8a221e209d3f6000b56",
+    "difficulty": "6 kyu",
+    "tags": [
+      "Strings",
+      "Algorithms",
+      "Data Structures"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-26"
+  },
+  {
+    "id": "cw-18",
+    "platform": "codewars",
+    "title": "Moving Zeros To The End",
+    "link": "https://www.codewars.com/kata/52597aa56021e91c93000cb0",
+    "difficulty": "5 kyu",
+    "tags": [
+      "Arrays",
+      "Algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-27"
+  },
+  {
+    "id": "cw-19",
+    "platform": "codewars",
+    "title": "Pete, the baker",
+    "link": "https://www.codewars.com/kata/525c65e51bf619685c000059",
+    "difficulty": "5 kyu",
+    "tags": [
+      "Fundamentals",
+      "Hash Tables"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-28"
+  },
+  {
+    "id": "cw-20",
+    "platform": "codewars",
+    "title": "Sum of Intervals",
+    "link": "https://www.codewars.com/kata/52b7ed099cdc285c300001cd",
+    "difficulty": "4 kyu",
+    "tags": [
+      "Arrays",
+      "Algorithms",
+      "Intervals"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-29"
+  },
+  {
+    "id": "cf-1",
+    "platform": "codeforces",
+    "title": "Way Too Long Words",
+    "link": "https://codeforces.com/problemset/problem/71/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-10"
+  },
+  {
+    "id": "cf-2",
+    "platform": "codeforces",
+    "title": "Team",
+    "link": "https://codeforces.com/problemset/problem/231/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation",
+      "brute force"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-11"
+  },
+  {
+    "id": "cf-3",
+    "platform": "codeforces",
+    "title": "Next Round",
+    "link": "https://codeforces.com/problemset/problem/158/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-12"
+  },
+  {
+    "id": "cf-4",
+    "platform": "codeforces",
+    "title": "Domino piling",
+    "link": "https://codeforces.com/problemset/problem/50/A",
+    "difficulty": "800",
+    "tags": [
+      "math",
+      "greedy"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-13"
+  },
+  {
+    "id": "cf-5",
+    "platform": "codeforces",
+    "title": "Stones on the Table",
+    "link": "https://codeforces.com/problemset/problem/266/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-14"
+  },
+  {
+    "id": "cf-6",
+    "platform": "codeforces",
+    "title": "Petya and Strings",
+    "link": "https://codeforces.com/problemset/problem/112/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-15"
+  },
+  {
+    "id": "cf-7",
+    "platform": "codeforces",
+    "title": "Beautiful Matrix",
+    "link": "https://codeforces.com/problemset/problem/263/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-16"
+  },
+  {
+    "id": "cf-8",
+    "platform": "codeforces",
+    "title": "Helpful Maths",
+    "link": "https://codeforces.com/problemset/problem/339/A",
+    "difficulty": "800",
+    "tags": [
+      "greedy",
+      "implementation",
+      "sorting",
+      "strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-17"
+  },
+  {
+    "id": "cf-9",
+    "platform": "codeforces",
+    "title": "Queue at the School",
+    "link": "https://codeforces.com/problemset/problem/266/B",
+    "difficulty": "800",
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-18"
+  },
+  {
+    "id": "cf-10",
+    "platform": "codeforces",
+    "title": "Anton and Danik",
+    "link": "https://codeforces.com/problemset/problem/734/A",
+    "difficulty": "800",
+    "tags": [
+      "implementation"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-19"
+  },
+  {
+    "id": "cf-11",
+    "platform": "codeforces",
+    "title": "Bear and Big Brother",
+    "link": "https://codeforces.com/problemset/problem/791/A",
+    "difficulty": "800",
+    "tags": [
+      "math"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-20"
+  },
+  {
+    "id": "cf-12",
+    "platform": "codeforces",
+    "title": "Theatre Square",
+    "link": "https://codeforces.com/problemset/problem/1/A",
+    "difficulty": "1000",
+    "tags": [
+      "math"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-21"
+  },
+  {
+    "id": "cf-13",
+    "platform": "codeforces",
+    "title": "String Task",
+    "link": "https://codeforces.com/problemset/problem/118/A",
+    "difficulty": "1000",
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-22"
+  },
+  {
+    "id": "cf-14",
+    "platform": "codeforces",
+    "title": "Lucky Division",
+    "link": "https://codeforces.com/problemset/problem/122/A",
+    "difficulty": "1000",
+    "tags": [
+      "brute force",
+      "number theory"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-23"
+  },
+  {
+    "id": "cf-15",
+    "platform": "codeforces",
+    "title": "Ilya and Diplomas",
+    "link": "https://codeforces.com/problemset/problem/557/A",
+    "difficulty": "1100",
+    "tags": [
+      "greedy",
+      "implementation",
+      "math"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-24"
+  },
+  {
+    "id": "cf-16",
+    "platform": "codeforces",
+    "title": "k-Rounding",
+    "link": "https://codeforces.com/problemset/problem/858/A",
+    "difficulty": "1100",
+    "tags": [
+      "brute force",
+      "math",
+      "number theory"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-25"
+  },
+  {
+    "id": "cf-17",
+    "platform": "codeforces",
+    "title": "Vasya and String",
+    "link": "https://codeforces.com/problemset/problem/676/C",
+    "difficulty": "1500",
+    "tags": [
+      "binary search",
+      "dp",
+      "strings",
+      "two pointers"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-26"
+  },
+  {
+    "id": "cf-18",
+    "platform": "codeforces",
+    "title": "Spreadsheets",
+    "link": "https://codeforces.com/problemset/problem/1/B",
+    "difficulty": "1600",
+    "tags": [
+      "implementation",
+      "math",
+      "strings"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-27"
+  },
+  {
+    "id": "cf-19",
+    "platform": "codeforces",
+    "title": "Bits",
+    "link": "https://codeforces.com/problemset/problem/484/A",
+    "difficulty": "1700",
+    "tags": [
+      "bitmasks",
+      "constructive algorithms"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-28"
+  },
+  {
+    "id": "cf-20",
+    "platform": "codeforces",
+    "title": "GCD Table",
+    "link": "https://codeforces.com/problemset/problem/582/A",
+    "difficulty": "1700",
+    "tags": [
+      "constructive algorithms",
+      "greedy",
+      "number theory"
+    ],
+    "status": "pending",
+    "dateAdded": "2024-01-29"
+  }
+]

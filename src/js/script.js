@@ -7,8 +7,8 @@
 // ── Constants ────────────────────────────────────────────
 
 const STORAGE_KEY = 'cp-tracker-tasks-v4';
-const STATUSES = ['pending', 'in-progress', 'done'];
-const STATUS_COLORS = { done: '#00ff94', 'in-progress': '#fbbf24', pending: '#404040' };
+const STATUSES = ['pending', 'done'];
+const STATUS_COLORS = { done: '#00ff94', pending: '#404040' };
 const MONO = "'JetBrains Mono', monospace";
 
 const PLATFORM_CONFIG = {
@@ -32,89 +32,9 @@ const PAGE_TITLES = {
   codeforces: '/codeforces', faq: '/faq',
 };
 
-// ── Sample data (seed only — ratings/links verified) ─────
-
-const DEFAULT_TASKS = [
-  // LeetCode — 30 problems
-  { id: 'lc-1',  platform: 'leetcode', title: 'Two Sum', link: 'https://leetcode.com/problems/two-sum/', difficulty: 'Easy', tags: ['Array', 'Hash Table'], status: 'pending', dateAdded: '2024-01-10' },
-  { id: 'lc-2',  platform: 'leetcode', title: 'Best Time to Buy and Sell Stock', link: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/', difficulty: 'Easy', tags: ['Array', 'Dynamic Programming'], status: 'pending', dateAdded: '2024-01-11' },
-  { id: 'lc-3',  platform: 'leetcode', title: 'Contains Duplicate', link: 'https://leetcode.com/problems/contains-duplicate/', difficulty: 'Easy', tags: ['Array', 'Hash Table', 'Sorting'], status: 'pending', dateAdded: '2024-01-12' },
-  { id: 'lc-4',  platform: 'leetcode', title: 'Product of Array Except Self', link: 'https://leetcode.com/problems/product-of-array-except-self/', difficulty: 'Medium', tags: ['Array', 'Prefix Sum'], status: 'pending', dateAdded: '2024-01-13' },
-  { id: 'lc-5',  platform: 'leetcode', title: 'Maximum Subarray', link: 'https://leetcode.com/problems/maximum-subarray/', difficulty: 'Medium', tags: ['Array', 'Dynamic Programming', 'Divide and Conquer'], status: 'pending', dateAdded: '2024-01-14' },
-  { id: 'lc-6',  platform: 'leetcode', title: 'Group Anagrams', link: 'https://leetcode.com/problems/group-anagrams/', difficulty: 'Medium', tags: ['String', 'Hash Table', 'Sorting'], status: 'pending', dateAdded: '2024-01-15' },
-  { id: 'lc-7',  platform: 'leetcode', title: 'Top K Frequent Elements', link: 'https://leetcode.com/problems/top-k-frequent-elements/', difficulty: 'Medium', tags: ['Array', 'Hash Table', 'Heap', 'Bucket Sort'], status: 'pending', dateAdded: '2024-01-16' },
-  { id: 'lc-8',  platform: 'leetcode', title: 'Valid Palindrome', link: 'https://leetcode.com/problems/valid-palindrome/', difficulty: 'Easy', tags: ['String', 'Two Pointers'], status: 'pending', dateAdded: '2024-01-17' },
-  { id: 'lc-9',  platform: 'leetcode', title: '3Sum', link: 'https://leetcode.com/problems/3sum/', difficulty: 'Medium', tags: ['Array', 'Two Pointers', 'Sorting'], status: 'pending', dateAdded: '2024-01-18' },
-  { id: 'lc-10', platform: 'leetcode', title: 'Container With Most Water', link: 'https://leetcode.com/problems/container-with-most-water/', difficulty: 'Medium', tags: ['Array', 'Two Pointers', 'Greedy'], status: 'pending', dateAdded: '2024-01-19' },
-  { id: 'lc-11', platform: 'leetcode', title: 'Longest Substring Without Repeating Characters', link: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/', difficulty: 'Medium', tags: ['String', 'Sliding Window', 'Hash Table'], status: 'pending', dateAdded: '2024-01-20' },
-  { id: 'lc-12', platform: 'leetcode', title: 'Minimum Window Substring', link: 'https://leetcode.com/problems/minimum-window-substring/', difficulty: 'Hard', tags: ['String', 'Sliding Window', 'Hash Table'], status: 'pending', dateAdded: '2024-01-21' },
-  { id: 'lc-13', platform: 'leetcode', title: 'Longest Repeating Character Replacement', link: 'https://leetcode.com/problems/longest-repeating-character-replacement/', difficulty: 'Medium', tags: ['String', 'Sliding Window'], status: 'pending', dateAdded: '2024-01-22' },
-  { id: 'lc-14', platform: 'leetcode', title: 'Binary Search', link: 'https://leetcode.com/problems/binary-search/', difficulty: 'Easy', tags: ['Array', 'Binary Search'], status: 'pending', dateAdded: '2024-01-23' },
-  { id: 'lc-15', platform: 'leetcode', title: 'Find Minimum in Rotated Sorted Array', link: 'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/', difficulty: 'Medium', tags: ['Array', 'Binary Search'], status: 'pending', dateAdded: '2024-01-24' },
-  { id: 'lc-16', platform: 'leetcode', title: 'Search in Rotated Sorted Array', link: 'https://leetcode.com/problems/search-in-rotated-sorted-array/', difficulty: 'Medium', tags: ['Array', 'Binary Search'], status: 'pending', dateAdded: '2024-01-25' },
-  { id: 'lc-17', platform: 'leetcode', title: 'Reverse Linked List', link: 'https://leetcode.com/problems/reverse-linked-list/', difficulty: 'Easy', tags: ['Linked List', 'Recursion'], status: 'pending', dateAdded: '2024-01-26' },
-  { id: 'lc-18', platform: 'leetcode', title: 'Merge Two Sorted Lists', link: 'https://leetcode.com/problems/merge-two-sorted-lists/', difficulty: 'Easy', tags: ['Linked List', 'Recursion'], status: 'pending', dateAdded: '2024-01-27' },
-  { id: 'lc-19', platform: 'leetcode', title: 'Reorder List', link: 'https://leetcode.com/problems/reorder-list/', difficulty: 'Medium', tags: ['Linked List', 'Two Pointers', 'Stack'], status: 'pending', dateAdded: '2024-01-28' },
-  { id: 'lc-20', platform: 'leetcode', title: 'Linked List Cycle', link: 'https://leetcode.com/problems/linked-list-cycle/', difficulty: 'Easy', tags: ['Linked List', 'Hash Table', 'Two Pointers'], status: 'pending', dateAdded: '2024-01-29' },
-  { id: 'lc-21', platform: 'leetcode', title: 'Invert Binary Tree', link: 'https://leetcode.com/problems/invert-binary-tree/', difficulty: 'Easy', tags: ['Tree', 'DFS', 'BFS'], status: 'pending', dateAdded: '2024-02-01' },
-  { id: 'lc-22', platform: 'leetcode', title: 'Maximum Depth of Binary Tree', link: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/', difficulty: 'Easy', tags: ['Tree', 'DFS', 'BFS', 'Recursion'], status: 'pending', dateAdded: '2024-02-02' },
-  { id: 'lc-23', platform: 'leetcode', title: 'Lowest Common Ancestor of BST', link: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/', difficulty: 'Medium', tags: ['Tree', 'DFS', 'BST'], status: 'pending', dateAdded: '2024-02-03' },
-  { id: 'lc-24', platform: 'leetcode', title: 'Binary Tree Level Order Traversal', link: 'https://leetcode.com/problems/binary-tree-level-order-traversal/', difficulty: 'Medium', tags: ['Tree', 'BFS'], status: 'pending', dateAdded: '2024-02-04' },
-  { id: 'lc-25', platform: 'leetcode', title: 'Validate Binary Search Tree', link: 'https://leetcode.com/problems/validate-binary-search-tree/', difficulty: 'Medium', tags: ['Tree', 'DFS', 'BST'], status: 'pending', dateAdded: '2024-02-05' },
-  { id: 'lc-26', platform: 'leetcode', title: 'Climbing Stairs', link: 'https://leetcode.com/problems/climbing-stairs/', difficulty: 'Easy', tags: ['Dynamic Programming', 'Math', 'Memoization'], status: 'pending', dateAdded: '2024-02-06' },
-  { id: 'lc-27', platform: 'leetcode', title: 'Coin Change', link: 'https://leetcode.com/problems/coin-change/', difficulty: 'Medium', tags: ['Dynamic Programming', 'BFS'], status: 'pending', dateAdded: '2024-02-07' },
-  { id: 'lc-28', platform: 'leetcode', title: 'Longest Increasing Subsequence', link: 'https://leetcode.com/problems/longest-increasing-subsequence/', difficulty: 'Medium', tags: ['Dynamic Programming', 'Binary Search'], status: 'pending', dateAdded: '2024-02-08' },
-  { id: 'lc-29', platform: 'leetcode', title: 'Number of Islands', link: 'https://leetcode.com/problems/number-of-islands/', difficulty: 'Medium', tags: ['Graph', 'DFS', 'BFS', 'Union Find'], status: 'pending', dateAdded: '2024-02-09' },
-  { id: 'lc-30', platform: 'leetcode', title: 'Clone Graph', link: 'https://leetcode.com/problems/clone-graph/', difficulty: 'Medium', tags: ['Graph', 'DFS', 'BFS', 'Hash Table'], status: 'pending', dateAdded: '2024-02-10' },
-
-  // Codewars — 20 katas (kyu verified)
-  { id: 'cw-1',  platform: 'codewars', title: 'Even or Odd', link: 'https://www.codewars.com/kata/53da3dbb4a5168369a0000fe', difficulty: '8 kyu', tags: ['Fundamentals', 'Math'], status: 'pending', dateAdded: '2024-01-10' },
-  { id: 'cw-2',  platform: 'codewars', title: 'Sum of Positive', link: 'https://www.codewars.com/kata/5715eaedb436cf5606000381', difficulty: '8 kyu', tags: ['Fundamentals', 'Arrays'], status: 'pending', dateAdded: '2024-01-11' },
-  { id: 'cw-3',  platform: 'codewars', title: 'Counting sheep...', link: 'https://www.codewars.com/kata/54edbc7200b811e956000556', difficulty: '8 kyu', tags: ['Fundamentals', 'Arrays'], status: 'pending', dateAdded: '2024-01-12' },
-  { id: 'cw-4',  platform: 'codewars', title: 'Reversed Strings', link: 'https://www.codewars.com/kata/5168bb5dfe9a00b126000018', difficulty: '8 kyu', tags: ['Fundamentals', 'Strings'], status: 'pending', dateAdded: '2024-01-13' },
-  { id: 'cw-5',  platform: 'codewars', title: 'Convert a Number to a String!', link: 'https://www.codewars.com/kata/5265326f5fda8eb1160004c8', difficulty: '8 kyu', tags: ['Fundamentals', 'Type Casting'], status: 'pending', dateAdded: '2024-01-14' },
-  { id: 'cw-6',  platform: 'codewars', title: 'You only need one - Beginner', link: 'https://www.codewars.com/kata/57cc975ed542d3148f00015b', difficulty: '8 kyu', tags: ['Fundamentals', 'Arrays'], status: 'pending', dateAdded: '2024-01-15' },
-  { id: 'cw-7',  platform: 'codewars', title: 'Isograms', link: 'https://www.codewars.com/kata/54ba84be607a92aa900000f1', difficulty: '7 kyu', tags: ['Strings', 'Algorithms'], status: 'pending', dateAdded: '2024-01-16' },
-  { id: 'cw-8',  platform: 'codewars', title: 'Disemvowel Trolls', link: 'https://www.codewars.com/kata/52fba66badcd10859f00097e', difficulty: '7 kyu', tags: ['Strings', 'Fundamentals'], status: 'pending', dateAdded: '2024-01-17' },
-  { id: 'cw-9',  platform: 'codewars', title: 'Highest and Lowest', link: 'https://www.codewars.com/kata/554b4ac871d6813a03000035', difficulty: '7 kyu', tags: ['Fundamentals', 'Strings'], status: 'pending', dateAdded: '2024-01-18' },
-  { id: 'cw-10', platform: 'codewars', title: 'Sum of two lowest positive integers', link: 'https://www.codewars.com/kata/558fc85d8fd1938afb000014', difficulty: '7 kyu', tags: ['Fundamentals', 'Sorting', 'Arrays'], status: 'pending', dateAdded: '2024-01-19' },
-  { id: 'cw-11', platform: 'codewars', title: 'Stop gninnipS My sdroW!', link: 'https://www.codewars.com/kata/5264d2b162488dc400000001', difficulty: '6 kyu', tags: ['Strings', 'Algorithms'], status: 'pending', dateAdded: '2024-01-20' },
-  { id: 'cw-12', platform: 'codewars', title: 'Persistent Bugger', link: 'https://www.codewars.com/kata/55bf01e5a717a0d57e0000ec', difficulty: '6 kyu', tags: ['Math', 'Algorithms'], status: 'pending', dateAdded: '2024-01-21' },
-  { id: 'cw-13', platform: 'codewars', title: 'Find the unique number', link: 'https://www.codewars.com/kata/585d7d5adb20cf33cb000235', difficulty: '6 kyu', tags: ['Arrays', 'Algorithms'], status: 'pending', dateAdded: '2024-01-22' },
-  { id: 'cw-14', platform: 'codewars', title: 'Which are in?', link: 'https://www.codewars.com/kata/550554fd08b86f84fe000a58', difficulty: '6 kyu', tags: ['Strings', 'Arrays', 'Algorithms'], status: 'pending', dateAdded: '2024-01-23' },
-  { id: 'cw-15', platform: 'codewars', title: 'Count characters in your string', link: 'https://www.codewars.com/kata/52efefcbcdf57161d4000091', difficulty: '6 kyu', tags: ['Strings', 'Algorithms', 'Hash Tables'], status: 'pending', dateAdded: '2024-01-24' },
-  { id: 'cw-16', platform: 'codewars', title: 'Highest Scoring Word', link: 'https://www.codewars.com/kata/57eb8fcdf670e99d9b000272', difficulty: '6 kyu', tags: ['Strings', 'Algorithms'], status: 'pending', dateAdded: '2024-01-25' },
-  { id: 'cw-17', platform: 'codewars', title: 'Valid Braces', link: 'https://www.codewars.com/kata/5277c8a221e209d3f6000b56', difficulty: '6 kyu', tags: ['Strings', 'Algorithms', 'Data Structures'], status: 'pending', dateAdded: '2024-01-26' },
-  { id: 'cw-18', platform: 'codewars', title: 'Moving Zeros To The End', link: 'https://www.codewars.com/kata/52597aa56021e91c93000cb0', difficulty: '5 kyu', tags: ['Arrays', 'Algorithms'], status: 'pending', dateAdded: '2024-01-27' },
-  { id: 'cw-19', platform: 'codewars', title: 'Pete, the baker', link: 'https://www.codewars.com/kata/525c65e51bf619685c000059', difficulty: '5 kyu', tags: ['Fundamentals', 'Hash Tables'], status: 'pending', dateAdded: '2024-01-28' },
-  { id: 'cw-20', platform: 'codewars', title: 'Sum of Intervals', link: 'https://www.codewars.com/kata/52b7ed099cdc285c300001cd', difficulty: '4 kyu', tags: ['Arrays', 'Algorithms', 'Intervals'], status: 'pending', dateAdded: '2024-01-29' },
-
-  // Codeforces — 20 problems, 800 → 1700 (links + ratings verified)
-  { id: 'cf-1',  platform: 'codeforces', title: 'Way Too Long Words', link: 'https://codeforces.com/problemset/problem/71/A', difficulty: '800', tags: ['implementation', 'strings'], status: 'pending', dateAdded: '2024-01-10' },
-  { id: 'cf-2',  platform: 'codeforces', title: 'Team', link: 'https://codeforces.com/problemset/problem/231/A', difficulty: '800', tags: ['implementation', 'brute force'], status: 'pending', dateAdded: '2024-01-11' },
-  { id: 'cf-3',  platform: 'codeforces', title: 'Next Round', link: 'https://codeforces.com/problemset/problem/158/A', difficulty: '800', tags: ['implementation'], status: 'pending', dateAdded: '2024-01-12' },
-  { id: 'cf-4',  platform: 'codeforces', title: 'Domino piling', link: 'https://codeforces.com/problemset/problem/50/A', difficulty: '800', tags: ['math', 'greedy'], status: 'pending', dateAdded: '2024-01-13' },
-  { id: 'cf-5',  platform: 'codeforces', title: 'Stones on the Table', link: 'https://codeforces.com/problemset/problem/266/A', difficulty: '800', tags: ['implementation'], status: 'pending', dateAdded: '2024-01-14' },
-  { id: 'cf-6',  platform: 'codeforces', title: 'Petya and Strings', link: 'https://codeforces.com/problemset/problem/112/A', difficulty: '800', tags: ['implementation', 'strings'], status: 'pending', dateAdded: '2024-01-15' },
-  { id: 'cf-7',  platform: 'codeforces', title: 'Beautiful Matrix', link: 'https://codeforces.com/problemset/problem/263/A', difficulty: '800', tags: ['implementation'], status: 'pending', dateAdded: '2024-01-16' },
-  { id: 'cf-8',  platform: 'codeforces', title: 'Helpful Maths', link: 'https://codeforces.com/problemset/problem/339/A', difficulty: '800', tags: ['greedy', 'implementation', 'sorting', 'strings'], status: 'pending', dateAdded: '2024-01-17' },
-  { id: 'cf-9',  platform: 'codeforces', title: 'Queue at the School', link: 'https://codeforces.com/problemset/problem/266/B', difficulty: '800', tags: ['implementation', 'strings'], status: 'pending', dateAdded: '2024-01-18' },
-  { id: 'cf-10', platform: 'codeforces', title: 'Anton and Danik', link: 'https://codeforces.com/problemset/problem/734/A', difficulty: '800', tags: ['implementation'], status: 'pending', dateAdded: '2024-01-19' },
-  { id: 'cf-11', platform: 'codeforces', title: 'Bear and Big Brother', link: 'https://codeforces.com/problemset/problem/791/A', difficulty: '800', tags: ['math'], status: 'pending', dateAdded: '2024-01-20' },
-  { id: 'cf-12', platform: 'codeforces', title: 'Theatre Square', link: 'https://codeforces.com/problemset/problem/1/A', difficulty: '1000', tags: ['math'], status: 'pending', dateAdded: '2024-01-21' },
-  { id: 'cf-13', platform: 'codeforces', title: 'String Task', link: 'https://codeforces.com/problemset/problem/118/A', difficulty: '1000', tags: ['implementation', 'strings'], status: 'pending', dateAdded: '2024-01-22' },
-  { id: 'cf-14', platform: 'codeforces', title: 'Lucky Division', link: 'https://codeforces.com/problemset/problem/122/A', difficulty: '1000', tags: ['brute force', 'number theory'], status: 'pending', dateAdded: '2024-01-23' },
-  { id: 'cf-15', platform: 'codeforces', title: 'Ilya and Diplomas', link: 'https://codeforces.com/problemset/problem/557/A', difficulty: '1100', tags: ['greedy', 'implementation', 'math'], status: 'pending', dateAdded: '2024-01-24' },
-  { id: 'cf-16', platform: 'codeforces', title: 'k-Rounding', link: 'https://codeforces.com/problemset/problem/858/A', difficulty: '1100', tags: ['brute force', 'math', 'number theory'], status: 'pending', dateAdded: '2024-01-25' },
-  { id: 'cf-17', platform: 'codeforces', title: 'Vasya and String', link: 'https://codeforces.com/problemset/problem/676/C', difficulty: '1500', tags: ['binary search', 'dp', 'strings', 'two pointers'], status: 'pending', dateAdded: '2024-01-26' },
-  { id: 'cf-18', platform: 'codeforces', title: 'Spreadsheets', link: 'https://codeforces.com/problemset/problem/1/B', difficulty: '1600', tags: ['implementation', 'math', 'strings'], status: 'pending', dateAdded: '2024-01-27' },
-  { id: 'cf-19', platform: 'codeforces', title: 'Bits', link: 'https://codeforces.com/problemset/problem/484/A', difficulty: '1700', tags: ['bitmasks', 'constructive algorithms'], status: 'pending', dateAdded: '2024-01-28' },
-  { id: 'cf-20', platform: 'codeforces', title: 'GCD Table', link: 'https://codeforces.com/problemset/problem/582/A', difficulty: '1700', tags: ['constructive algorithms', 'greedy', 'number theory'], status: 'pending', dateAdded: '2024-01-29' },
-];
-
 // ── State ────────────────────────────────────────────────
 
-let tasks = loadTasks();
+let tasks = [];
 let currentTab = 'dashboard';
 let lastFocused = null;
 const charts = {};   // canvas id → Chart instance
@@ -158,12 +78,24 @@ function normalizeTask(t) {
   };
 }
 
+async function fetchDefaultTasks() {
+  const response = await fetch('./data/tasks.json');
+  if (!response.ok) {
+    throw new Error(`Failed to load data/tasks.json: ${response.status} ${response.statusText}`);
+  }
+  const data = await response.json();
+  if (!Array.isArray(data) || !data.every(isValidTask)) {
+    throw new Error('tasks.json must contain an array of valid tasks.');
+  }
+  return data.map(normalizeTask);
+}
+
 function persist(list) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
   catch (e) { console.warn('Storage write failed — changes are session-only.', e); }
 }
 
-function loadTasks() {
+function loadTasks(defaultTasks) {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw !== null) {
@@ -171,7 +103,7 @@ function loadTasks() {
       if (Array.isArray(parsed)) return parsed.filter(isValidTask).map(normalizeTask);
     }
   } catch { /* corrupt or unavailable storage — reseed */ }
-  const seed = structuredClone(DEFAULT_TASKS);
+  const seed = defaultTasks.map(normalizeTask);
   persist(seed);
   return seed;
 }
@@ -180,7 +112,7 @@ function loadTasks() {
 
 function buildStats() {
   const stats = Object.fromEntries(
-    PLATFORMS.map(p => [p, { total: 0, done: 0, 'in-progress': 0, pending: 0 }])
+    PLATFORMS.map(p => [p, { total: 0, done: 0, pending: 0 }])
   );
   for (const t of tasks) {
     const s = stats[t.platform];
@@ -230,10 +162,10 @@ function initCharts(stats) {
   makeChart('chart-progress', {
     type: 'doughnut',
     data: {
-      labels: ['Done', 'In progress', 'Pending'],
+      labels: ['Completed', 'Not completed'],
       datasets: [{
-        data: [sumStat(stats, 'done'), sumStat(stats, 'in-progress'), sumStat(stats, 'pending')],
-        backgroundColor: [STATUS_COLORS.done, STATUS_COLORS['in-progress'], STATUS_COLORS.pending],
+        data: [sumStat(stats, 'done'), sumStat(stats, 'pending')],
+        backgroundColor: [STATUS_COLORS.done, STATUS_COLORS.pending],
         borderColor: '#050505', borderWidth: 2, hoverOffset: 0,
       }],
     },
@@ -245,9 +177,8 @@ function initCharts(stats) {
     data: {
       labels: PLATFORMS.map(p => PLATFORM_CONFIG[p].label),
       datasets: [
-        { label: 'Done', key: 'done' },
-        { label: 'In progress', key: 'in-progress' },
-        { label: 'Pending', key: 'pending' },
+        { label: 'Completed', key: 'done' },
+        { label: 'Not completed', key: 'pending' },
       ].map(d => ({
         label: d.label,
         data: PLATFORMS.map(p => stats[p][d.key]),
@@ -284,16 +215,15 @@ function renderDashboard() {
         <p class="text-[10px] font-mono uppercase tracking-widest text-muted mt-1 mb-3">solved</p>
         <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%;background:${cfg.color}"></div></div>
         <div class="flex justify-between mt-2 text-[10px] font-mono text-muted">
-          <span>${s.done} done</span><span>${s['in-progress']} active</span><span>${s.pending} pending</span>
+          <span>${s.done} completed</span><span>${s.pending} not completed</span>
         </div>
       </div>`;
   }).join('');
 
   const tiles = [
-    { label: 'Solved',  val: sumStat(stats, 'done'),          cls: 'text-accent' },
-    { label: 'Active',  val: sumStat(stats, 'in-progress'),   cls: 'text-[#fbbf24]' },
-    { label: 'Pending', val: sumStat(stats, 'pending'),       cls: 'text-muted' },
-    { label: 'Total',   val: tasks.length,                    cls: 'text-white' },
+    { label: 'Completed',     val: sumStat(stats, 'done'),    cls: 'text-accent' },
+    { label: 'Not completed', val: sumStat(stats, 'pending'), cls: 'text-muted' },
+    { label: 'Total',         val: tasks.length,              cls: 'text-white' },
   ].map(t => `
     <div class="bg-surface border border-border p-5">
       <p class="text-3xl font-bold font-mono ${t.cls}">${t.val}</p>
@@ -303,7 +233,7 @@ function renderDashboard() {
   $('content-area').innerHTML = `
     <div class="space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${cards}</div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">${tiles}</div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-5">${tiles}</div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-surface border border-border p-5">
           <h3 class="text-[10px] font-mono uppercase tracking-widest text-muted mb-4">Overall progress</h3>
@@ -375,9 +305,8 @@ function renderPlatformTasks(platform) {
             </select>
             <select id="filter-status" class="${CTL}">
               <option value="all">All statuses</option>
-              <option value="done">Done</option>
-              <option value="in-progress">In progress</option>
-              <option value="pending">Pending</option>
+              <option value="done">Completed</option>
+              <option value="pending">Not completed</option>
             </select>
             <select id="sort-tasks" class="${CTL}">
               <option value="newest">Newest</option>
@@ -439,13 +368,7 @@ function renderTaskRows(list, platform) {
   }
   return list.map((task, i) => {
     const diffClass = getDifficultyClass(task.difficulty, platform);
-    const statusMeta = { pending: 'Pending', 'in-progress': 'In Progress', done: 'Done' };
-    const statusMenu = Object.entries(statusMeta).map(([value, label]) => `
-      <button type="button" role="menuitem" data-action="set-status"
-              data-id="${escHtml(task.id)}" data-status="${value}"
-              class="status-option status-${value}${value === task.status ? ' is-current' : ''}">
-        <span class="status-dot"></span>${label}
-      </button>`).join('');
+    const statusLabel = task.status === 'done' ? 'Completed' : 'Not completed';
     return `
       <tr class="task-row">
         <td class="px-5 py-3.5 text-muted font-mono text-xs">${i + 1}</td>
@@ -464,15 +387,12 @@ function renderTaskRows(list, platform) {
           <div class="flex flex-wrap gap-1">${task.tags.map(t => `<span class="tag-pill">${escHtml(t)}</span>`).join('')}</div>
         </td>
         <td class="px-5 py-3.5">
-          <div class="status-dropdown">
-            <button type="button" data-action="toggle-status-menu"
-                    class="status-pill status-${task.status}"
-                    aria-haspopup="menu" aria-expanded="false">
-              <span class="status-dot"></span>${statusMeta[task.status]}
-              <i data-lucide="chevron-down" class="status-chevron"></i>
-            </button>
-            <div class="status-menu" role="menu">${statusMenu}</div>
-          </div>
+          <label class="task-status task-status-${task.status}">
+            <input type="checkbox" data-action="task-status-checkbox"
+                   data-id="${escHtml(task.id)}" ${task.status === 'done' ? 'checked' : ''}
+                   aria-label="${escHtml(statusLabel)}: ${escHtml(task.title)}">
+            <span>${statusLabel}</span>
+          </label>
         </td>
         <td class="px-5 py-3.5">
           <div class="flex items-center gap-1">
@@ -512,28 +432,30 @@ function setTaskStatus(id, status) {
   rerenderCurrentTab();
 }
 
-function closeStatusMenus() {
-  document.querySelectorAll('.status-dropdown.open').forEach(d => {
-    d.classList.remove('open');
-    d.querySelector('[data-action="toggle-status-menu"]')?.setAttribute('aria-expanded', 'false');
-  });
-}
+function burstConfetti(origin) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-function toggleStatusMenu(btn) {
-  const dropdown = btn.closest('.status-dropdown');
-  const isOpen = dropdown.classList.contains('open');
-  closeStatusMenus();
-  if (isOpen) return;
-  dropdown.classList.add('open');
-  btn.setAttribute('aria-expanded', 'true');
+  const rect = origin.getBoundingClientRect();
+  const burst = document.createElement('span');
+  const colors = ['#00ff94', '#fbbf24', '#60a5fa', '#c084fc', '#f87171'];
+  burst.className = 'confetti-burst';
+  burst.style.left = `${rect.left + rect.width / 2}px`;
+  burst.style.top = `${rect.top + rect.height / 2}px`;
 
-  const menu = dropdown.querySelector('.status-menu');
-  const rect = btn.getBoundingClientRect();
-  const left = Math.min(rect.left, window.innerWidth - menu.offsetWidth - 8);
-  menu.style.top = `${rect.bottom + 4}px`;
-  menu.style.left = `${Math.max(8, left)}px`;
+  for (let i = 0; i < 22; i++) {
+    const piece = document.createElement('span');
+    const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
+    const distance = 48 + Math.random() * 48;
+    piece.className = `confetti-piece${i % 3 === 0 ? ' confetti-piece-round' : ''}`;
+    piece.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+    piece.style.setProperty('--y', `${Math.sin(angle) * distance - 14}px`);
+    piece.style.setProperty('--rotation', `${Math.random() * 540 - 270}deg`);
+    piece.style.setProperty('--color', colors[i % colors.length]);
+    burst.append(piece);
+  }
 
-  dropdown.querySelector('.status-option')?.focus();
+  document.body.append(burst);
+  window.setTimeout(() => burst.remove(), 800);
 }
 
 function deleteTask(id) {
@@ -698,7 +620,10 @@ function setCurrentDate() {
   });
 }
 
-function initApp() {
+async function initApp() {
+  const defaultTasks = await fetchDefaultTasks();
+  tasks = loadTasks(defaultTasks);
+
   setCurrentDate();
   updateTotalSolved();
 
@@ -711,19 +636,17 @@ function initApp() {
     if (!btn) return;
     if (btn.dataset.action === 'delete-task') deleteTask(btn.dataset.id);
     else if (btn.dataset.action === 'faq-toggle') toggleFaq(btn);
-    else if (btn.dataset.action === 'toggle-status-menu') toggleStatusMenu(btn);
-    else if (btn.dataset.action === 'set-status') {
-      closeStatusMenus();
-      setTaskStatus(btn.dataset.id, btn.dataset.status);
-    }
   });
 
-  // Close any open status menu when clicking outside of one.
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.status-dropdown')) closeStatusMenus();
+  $('content-area').addEventListener('change', e => {
+    const checkbox = e.target.closest('[data-action="task-status-checkbox"]');
+    if (!checkbox) return;
+    const task = tasks.find(item => item.id === checkbox.dataset.id);
+    if (checkbox.checked && task?.difficulty === 'Hard' && task.status !== 'done') {
+      burstConfetti(checkbox);
+    }
+    setTaskStatus(checkbox.dataset.id, checkbox.checked ? 'done' : 'pending');
   });
-  window.addEventListener('scroll', closeStatusMenus, true);
-  window.addEventListener('resize', closeStatusMenus);
 
   // Modal wiring.
   const modal = $('task-modal');
@@ -731,7 +654,6 @@ function initApp() {
   $('close-modal').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeStatusMenus();
     if (e.key === 'Escape' && modal.classList.contains('modal-visible')) closeModal();
   });
   modal.addEventListener('keydown', e => {   // focus trap
@@ -759,7 +681,7 @@ function initApp() {
   // Keep tabs in sync if another tab writes to storage.
   window.addEventListener('storage', e => {
     if (e.key !== STORAGE_KEY) return;
-    tasks = loadTasks();
+    tasks = loadTasks(defaultTasks);
     updateTotalSolved();
     navigateTo(currentTab);
   });
@@ -767,6 +689,17 @@ function initApp() {
   navigateTo('dashboard');
 }
 
+function showStartupError(error) {
+  console.error('Failed to initialize the task tracker.', error);
+  $('content-area').innerHTML = `
+    <p class="text-sm text-red-400">
+      Could not load task data. Check that data/tasks.json is available and valid.
+    </p>`;
+}
+
 // Module scripts are deferred, but guard anyway.
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
-else initApp();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => initApp().catch(showStartupError));
+} else {
+  initApp().catch(showStartupError);
+}

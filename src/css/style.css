@@ -49,88 +49,91 @@ body {
 .badge-hard { background: #050505; color: #f87171; border: 1px solid #552222; }
 .badge-kyu { background: #050505; color: #c084fc; border: 1px solid #332255; }
 .badge-rating { background: #050505; color: #60a5fa; border: 1px solid #223355; }
-.badge-done { background: #00ff94; color: #050505; font-weight: 600; }
-.badge-in-progress { background: #111111; color: #fbbf24; border: 1px solid #fbbf24; }
-.badge-pending { background: #111111; color: #737373; border: 1px solid #333333; }
-
-/* Status pill + dropdown: replaces the old cycle button */
-.status-dropdown { position: relative; display: inline-block; }
-
-.status-pill {
+/* Task completion checkbox */
+.task-status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 9px;
+    min-height: 32px;
+    padding: 5px 9px;
+    border: 1px solid #262626;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 3px 8px;
-    background: #111111;
-    color: #737373;
-    border: 1px solid #333333;
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 0.15s linear, border-color 0.15s linear, color 0.15s linear;
 }
-.status-pill:hover { border-color: #555555; color: #e5e5e5; }
-.status-pill:focus-visible { outline: none; border-color: #00ff94; }
+.task-status:hover { border-color: #555555; }
+.task-status-pending { background: #0a0a0a; color: #a3a3a3; }
+.task-status-pending:hover { background: #111111; color: #ffffff; }
+.task-status-done { background: #08130f; border-color: #17412f; color: #00ff94; }
+.task-status-done:hover { background: #0b1c14; border-color: #00ff94; }
+.task-status input {
+    display: grid;
+    flex: 0 0 16px;
+    place-content: center;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid #555555;
+    background: #050505;
+    cursor: pointer;
+    transition: background-color 0.15s linear, border-color 0.15s linear;
+}
+.task-status input::after {
+    content: '';
+    width: 4px;
+    height: 8px;
+    border: solid #050505;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg) scale(0);
+    transition: transform 0.12s ease-out;
+}
+.task-status input:checked {
+    background: #00ff94;
+    border-color: #00ff94;
+}
+.task-status input:checked::after {
+    transform: translateY(-1px) rotate(45deg) scale(1);
+}
+.task-status input:hover { border-color: #00ff94; }
+.task-status input:checked:hover { background: #ffffff; border-color: #ffffff; }
+.task-status input:checked:hover::after { border-color: #050505; }
+.task-status input:focus-visible {
+    outline: 2px solid #00ff94;
+    outline-offset: 3px;
+}
 
-.status-dot {
+.confetti-burst {
+    position: fixed;
+    z-index: 100;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+.confetti-piece {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--color);
+    animation: confetti-flight 700ms cubic-bezier(0.15, 0.7, 0.25, 1) forwards;
+}
+.confetti-piece-round {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
 }
-.status-chevron { width: 12px; height: 12px; transition: transform 0.15s linear; }
-.status-dropdown.open .status-chevron { transform: rotate(180deg); }
-
-.status-pill.status-done { background: #00ff94; color: #050505; border-color: #00ff94; font-weight: 600; }
-.status-pill.status-in-progress { color: #fbbf24; border-color: #fbbf24; }
-.status-pill.status-pending { color: #737373; border-color: #333333; }
-
-.status-menu {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    min-width: 140px;
-    flex-direction: column;
-    background: #0a0a0a;
-    border: 1px solid #333333;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-}
-.status-dropdown.open .status-menu { display: flex; }
-
-.status-option {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    text-align: left;
-    padding: 8px 12px;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid #1a1a1a;
-    color: #a3a3a3;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-}
-.status-option:last-child { border-bottom: 0; }
-.status-option:hover,
-.status-option:focus-visible { background: #111111; color: #ffffff; outline: none; }
-.status-option.status-pending { color: #737373; }
-.status-option.status-in-progress { color: #fbbf24; }
-.status-option.status-done { color: #00ff94; }
-.status-option.status-pending:hover { color: #e5e5e5; }
-.status-option.is-current { background: #111111; }
-.status-option.is-current::after {
-    content: '✓';
-    margin-left: auto;
-    font-size: 0.65rem;
+@keyframes confetti-flight {
+    to {
+        opacity: 0;
+        transform: translate3d(var(--x), var(--y), 0) rotate(var(--rotation));
+    }
 }
 
 /* Task Rows: Sharp hover, instant change */

@@ -7,11 +7,20 @@ Dashboard for tracking competitive programming progress across LeetCode, Codewar
 ## Features
 
 - Unified dashboard for multiple platforms
-- Per-platform progress (done / active / pending)
+- Per-platform progress (completed / not completed)
 - Overall progress donut chart
 - Platform distribution bar chart
-- Task states: `done`, `in progress`, `pending` (all tasks default to `pending`)
+- Confetti burst when completing a hard task
+- Task states: `done` and `pending` (all tasks default to `pending`)
+- Default task data is loaded from `data/tasks.json`; user changes are saved in `localStorage`
 - Dark theme, responsive layout
+
+## Project structure
+
+- `src/js/` — application logic
+- `src/css/` — styles
+- `data/` — default task data
+- `assets/` — icons
 
 ## Tech Stack
 
