@@ -10,17 +10,18 @@ Dashboard for tracking competitive programming progress across LeetCode, Codewar
 - Per-platform progress (done / active / pending)
 - Overall progress donut chart
 - Platform distribution bar chart
-- Task states: `done`, `in progress`, `pending`
+- Task states: `done`, `in progress`, `pending` (all tasks default to `pending`)
 - Dark theme, responsive layout
 
 ## Tech Stack
 
 | Layer     | Tech                          |
 |-----------|-------------------------------|
-| Frontend  | Next.js (App Router), TypeScript |
-| Styling   | Tailwind CSS                  |
+| Frontend  | HTML, CSS, vanilla JavaScript |
+| Styling   | Tailwind CSS (CDN)            |
 | Charts    | Chart.js                      |
-| Data      | Platform APIs + local store   |
+| Icons     | Lucide                        |
+| Data      | Platform APIs + localStorage  |
 
 ## Getting Started
 
