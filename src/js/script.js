@@ -6,7 +6,8 @@
 
 // ── Constants ────────────────────────────────────────────
 
-const STORAGE_KEY = 'cp-tracker-tasks-v4';
+const STORAGE_KEY = 'cp-tracker-overrides-v1';
+const PAGE_SIZE = 50;
 const STATUSES = ['pending', 'done'];
 const STATUS_COLORS = { done: '#00ff94', pending: '#404040' };
 const MONO = "'JetBrains Mono', monospace";
@@ -35,6 +36,8 @@ const PAGE_TITLES = {
 // ── State ────────────────────────────────────────────────
 
 let tasks = [];
+let overrides = { statuses: {}, deleted: [], added: [] };
+const baseStatus = new Map(); // task id → status from the bundled data
 let currentTab = 'dashboard';
 let lastFocused = null;
 const charts = {};   // canvas id → Chart instance
@@ -99,22 +102,44 @@ async function fetchDefaultTasks() {
   return lists.flat().map(normalizeTask);
 }
 
-function persist(list) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
-  catch (e) { console.warn('Storage write failed — changes are session-only.', e); }
-}
-
-function loadTasks(defaultTasks) {
+/* Only user changes are persisted: status overrides, deleted ids, added tasks.
+   The bundled problems never touch localStorage (it would exceed the quota). */
+function loadOverrides() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw !== null) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed.filter(isValidTask).map(normalizeTask);
+      if (parsed && typeof parsed === 'object') {
+        return {
+          statuses: parsed.statuses && typeof parsed.statuses === 'object' ? parsed.statuses : {},
+          deleted: Array.isArray(parsed.deleted) ? parsed.deleted.filter(id => typeof id === 'string') : [],
+          added: Array.isArray(parsed.added) ? parsed.added.filter(isValidTask).map(normalizeTask) : [],
+        };
+      }
     }
-  } catch { /* corrupt or unavailable storage — reseed */ }
-  const seed = defaultTasks.map(normalizeTask);
-  persist(seed);
-  return seed;
+  } catch { /* corrupt or unavailable storage — start clean */ }
+  return { statuses: {}, deleted: [], added: [] };
+}
+
+function persist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); }
+  catch (e) { console.warn('Storage write failed — changes are session-only.', e); }
+}
+
+function persistStatus(id, status) {
+  if (status === (baseStatus.get(id) ?? 'pending')) delete overrides.statuses[id];
+  else overrides.statuses[id] = status;
+}
+
+function applyOverrides(defaultTasks) {
+  const deleted = new Set(overrides.deleted);
+  const list = [];
+  for (const task of [...defaultTasks, ...overrides.added]) {
+    if (deleted.has(task.id)) continue;
+    const status = overrides.statuses[task.id];
+    list.push(STATUSES.includes(status) ? { ...task, status } : task);
+  }
+  return list;
 }
 
 // ── Stats ────────────────────────────────────────────────
@@ -263,7 +288,19 @@ function renderDashboard() {
 
 const CTL = 'bg-bg border border-border px-3 py-2 text-xs font-mono uppercase text-white focus:outline-none focus:border-accent cursor-pointer';
 
-const getFilters = p => filters[p] ??= { difficulty: 'all', status: 'all', sort: 'newest', search: '' };
+const getFilters = p => filters[p] ??= { difficulty: 'all', status: 'all', sort: 'newest', search: '', page: 1 };
+
+const pageCount = total => Math.max(1, Math.ceil(total / PAGE_SIZE));
+const pageSlice = (list, page) => list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+function renderPagination(total, page, pages) {
+  return `
+    <span>Page ${page} / ${pages} · ${total} problem${total !== 1 ? 's' : ''}</span>
+    <div class="flex gap-2">
+      <button data-action="page-prev" class="${CTL} disabled:opacity-40 disabled:cursor-default" ${page <= 1 ? 'disabled' : ''}>Prev</button>
+      <button data-action="page-next" class="${CTL} disabled:opacity-40 disabled:cursor-default" ${page >= pages ? 'disabled' : ''}>Next</button>
+    </div>`;
+}
 
 function diffRank(t) {
   if (t.platform === 'leetcode') return ['Easy', 'Medium', 'Hard'].indexOf(t.difficulty);
@@ -292,7 +329,9 @@ function getVisibleTasks(platform) {
 function renderPlatformTasks(platform) {
   const cfg = PLATFORM_CONFIG[platform];
   const f = getFilters(platform);
-  const total = tasks.filter(t => t.platform === platform).length;
+  const visible = getVisibleTasks(platform);
+  const pages = pageCount(visible.length);
+  f.page = Math.min(Math.max(1, f.page), pages);
 
   $('content-area').innerHTML = `
     <div class="space-y-5">
@@ -304,7 +343,7 @@ function renderPlatformTasks(platform) {
             </div>
             <div>
               <h3 class="text-base font-semibold">${cfg.label}</h3>
-              <p class="text-[10px] font-mono uppercase tracking-widest text-muted" id="task-count">${total} problems</p>
+              <p class="text-[10px] font-mono uppercase tracking-widest text-muted" id="task-count">${visible.length} problem${visible.length !== 1 ? 's' : ''}</p>
             </div>
           </div>
           <div class="flex gap-2 flex-wrap">
@@ -340,8 +379,11 @@ function renderPlatformTasks(platform) {
                 <th class="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-widest text-muted">Actions</th>
               </tr>
             </thead>
-            <tbody id="tasks-table-body">${renderTaskRows(getVisibleTasks(platform), platform)}</tbody>
+            <tbody id="tasks-table-body">${renderTaskRows(pageSlice(visible, f.page), platform, (f.page - 1) * PAGE_SIZE)}</tbody>
           </table>
+        </div>
+        <div id="tasks-pagination" class="flex flex-wrap gap-3 items-center justify-between px-5 py-3 border-t border-border text-xs font-mono text-muted">
+          ${renderPagination(visible.length, f.page, pages)}
         </div>
       </div>
     </div>`;
@@ -352,22 +394,35 @@ function renderPlatformTasks(platform) {
   $('sort-tasks').value = f.sort;
   $('search-tasks').value = f.search;
 
-  $('filter-difficulty').addEventListener('change', e => { f.difficulty = e.target.value; applyFilters(platform); });
-  $('filter-status').addEventListener('change', e => { f.status = e.target.value; applyFilters(platform); });
-  $('sort-tasks').addEventListener('change', e => { f.sort = e.target.value; applyFilters(platform); });
-  $('search-tasks').addEventListener('input', e => { f.search = e.target.value.trim(); applyFilters(platform); });
+  $('filter-difficulty').addEventListener('change', e => { f.difficulty = e.target.value; f.page = 1; applyFilters(platform); });
+  $('filter-status').addEventListener('change', e => { f.status = e.target.value; f.page = 1; applyFilters(platform); });
+  $('sort-tasks').addEventListener('change', e => { f.sort = e.target.value; f.page = 1; applyFilters(platform); });
+  $('search-tasks').addEventListener('input', e => { f.search = e.target.value.trim(); f.page = 1; applyFilters(platform); });
 
   refreshIcons();
 }
 
 function applyFilters(platform) {
   const visible = getVisibleTasks(platform);
-  $('tasks-table-body').innerHTML = renderTaskRows(visible, platform);
+  const f = getFilters(platform);
+  const pages = pageCount(visible.length);
+  f.page = Math.min(Math.max(1, f.page), pages);
+  $('tasks-table-body').innerHTML = renderTaskRows(pageSlice(visible, f.page), platform, (f.page - 1) * PAGE_SIZE);
   $('task-count').textContent = `${visible.length} problem${visible.length !== 1 ? 's' : ''}`;
+  $('tasks-pagination').innerHTML = renderPagination(visible.length, f.page, pages);
   refreshIcons();
 }
 
-function renderTaskRows(list, platform) {
+function changePage(platform, delta) {
+  const f = getFilters(platform);
+  const pages = pageCount(getVisibleTasks(platform).length);
+  const next = Math.min(pages, Math.max(1, f.page + delta));
+  if (next === f.page) return;
+  f.page = next;
+  applyFilters(platform);
+}
+
+function renderTaskRows(list, platform, startIndex = 0) {
   if (list.length === 0) {
     return `<tr><td colspan="6" class="px-6 py-14 text-center">
       <div class="flex flex-col items-center gap-3 text-muted">
@@ -380,7 +435,7 @@ function renderTaskRows(list, platform) {
     const statusLabel = task.status === 'done' ? 'Completed' : 'Not completed';
     return `
       <tr class="task-row">
-        <td class="px-5 py-3.5 text-muted font-mono text-xs">${i + 1}</td>
+        <td class="px-5 py-3.5 text-muted font-mono text-xs">${startIndex + i + 1}</td>
         <td class="px-5 py-3.5 max-w-xs">
           <a href="${escHtml(safeUrl(task.link))}" target="_blank" rel="noopener"
              class="text-white hover:text-accent inline-flex items-center gap-1.5 font-medium">
@@ -436,7 +491,8 @@ function setTaskStatus(id, status) {
   const task = tasks.find(t => t.id === id);
   if (!task || task.status === status) return;
   task.status = status;
-  persist(tasks);
+  persistStatus(id, status);
+  persist();
   updateTotalSolved();
   rerenderCurrentTab();
 }
@@ -470,13 +526,17 @@ function burstConfetti(origin) {
 function deleteTask(id) {
   if (!confirm('Delete this task?')) return;
   tasks = tasks.filter(t => t.id !== id);
-  persist(tasks);
+  const addedIndex = overrides.added.findIndex(t => t.id === id);
+  if (addedIndex !== -1) overrides.added.splice(addedIndex, 1);
+  else if (!overrides.deleted.includes(id)) overrides.deleted.push(id);
+  delete overrides.statuses[id];
+  persist();
   updateTotalSolved();
   rerenderCurrentTab();
 }
 
 function addTask(data) {
-  tasks.push({
+  const task = {
     id: generateId(),
     platform: data.platform,
     title: data.title.trim(),
@@ -485,11 +545,13 @@ function addTask(data) {
     tags: data.tags.split(',').map(t => t.trim()).filter(Boolean),
     status: 'pending',
     dateAdded: new Date().toISOString().slice(0, 10),
-  });
-  persist(tasks);
+  };
+  tasks.push(task);
+  overrides.added.push(task);
+  persist();
   updateTotalSolved();
   // Reset filters so the new task is actually visible.
-  filters[data.platform] = { difficulty: 'all', status: 'all', sort: 'newest', search: '' };
+  filters[data.platform] = { difficulty: 'all', status: 'all', sort: 'newest', search: '', page: 1 };
   if (currentTab === data.platform) renderPlatformTasks(data.platform);
   else navigateTo(data.platform);
 }
@@ -631,7 +693,9 @@ function setCurrentDate() {
 
 async function initApp() {
   const defaultTasks = await fetchDefaultTasks();
-  tasks = loadTasks(defaultTasks);
+  for (const t of defaultTasks) baseStatus.set(t.id, t.status);
+  overrides = loadOverrides();
+  tasks = applyOverrides(defaultTasks);
 
   setCurrentDate();
   updateTotalSolved();
@@ -645,6 +709,8 @@ async function initApp() {
     if (!btn) return;
     if (btn.dataset.action === 'delete-task') deleteTask(btn.dataset.id);
     else if (btn.dataset.action === 'faq-toggle') toggleFaq(btn);
+    else if (btn.dataset.action === 'page-prev') changePage(currentTab, -1);
+    else if (btn.dataset.action === 'page-next') changePage(currentTab, 1);
   });
 
   $('content-area').addEventListener('change', e => {
@@ -690,7 +756,8 @@ async function initApp() {
   // Keep tabs in sync if another tab writes to storage.
   window.addEventListener('storage', e => {
     if (e.key !== STORAGE_KEY) return;
-    tasks = loadTasks(defaultTasks);
+    overrides = loadOverrides();
+    tasks = applyOverrides(defaultTasks);
     updateTotalSolved();
     navigateTo(currentTab);
   });
