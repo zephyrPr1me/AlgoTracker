@@ -29,19 +29,41 @@ const PLATFORM_CONFIG = {
 const PLATFORMS = Object.keys(PLATFORM_CONFIG);
 
 const PAGE_TITLES = {
-  dashboard: '/dashboard', leetcode: '/leetcode', codewars: '/codewars',
+  dashboard: '/dashboard', roadmap: '/roadmap', leetcode: '/leetcode', codewars: '/codewars',
   codeforces: '/codeforces', faq: '/faq',
 };
 
 // ── State ────────────────────────────────────────────────
 
 let tasks = [];
-let overrides = { statuses: {}, deleted: [], added: [], tracked: [] };
+let overrides = { statuses: {}, deleted: [], added: [], tracked: [], roadmapLevel: 'novice' };
 const baseStatus = new Map(); // task id → status from the bundled data
 let currentTab = 'dashboard';
 let lastFocused = null;
 const charts = {};   // canvas id → Chart instance
 const filters = {};  // platform → { difficulty, status, sort, search }
+
+const ROADMAP_LEVELS = {
+  novice: { label: 'Beginner', difficulties: ['Easy'], taskLimit: 3 },
+  beginner: { label: 'Elementary', difficulties: ['Easy', 'Medium'], taskLimit: 3 },
+  intermediate: { label: 'Intermediate', difficulties: ['Medium', 'Hard'], taskLimit: 4 },
+  advanced: { label: 'Advanced', difficulties: ['Medium', 'Hard'], taskLimit: 6 },
+};
+
+const ROADMAP_CELLS = [
+  { title: 'Arrays & Strings', tags: ['Array', 'String'], description: 'Build fundamentals in working with sequences and text.' },
+  { title: 'Hash Tables', tags: ['Hash Table'], description: 'Practice fast lookups, counting, and grouping.' },
+  { title: 'Two Pointers', tags: ['Two Pointers'], description: 'Traverse arrays from both ends and work with ranges.' },
+  { title: 'Sliding Window', tags: ['Sliding Window'], description: 'Find useful contiguous subarrays and substrings.' },
+  { title: 'Binary Search', tags: ['Binary Search'], description: 'Search sorted data and solve problems by searching the answer.' },
+  { title: 'Linked Lists', tags: ['Linked List'], description: 'Work with pointers, node rearrangement, and cycles.' },
+  { title: 'Stacks & Queues', tags: ['Stack', 'Queue'], description: 'Explore processing order and monotonic data structures.' },
+  { title: 'Recursion & Backtracking', tags: ['Backtracking', 'Recursion'], description: 'Generate possibilities and navigate decision trees.' },
+  { title: 'Trees', tags: ['Tree', 'Binary Tree', 'Binary Search Tree'], description: 'Practice traversals, tree properties, and search.' },
+  { title: 'Graphs', tags: ['Graph Theory', 'Breadth-First Search', 'Depth-First Search'], description: 'Explore graph traversal, connectivity, and pathfinding.' },
+  { title: 'Greedy Algorithms', tags: ['Greedy'], description: 'Make local choices and reason about optimality.' },
+  { title: 'Dynamic Programming', tags: ['Dynamic Programming'], description: 'Break problems into subproblems, states, and transitions.' },
+];
 
 // ── Small helpers ────────────────────────────────────────
 
@@ -127,11 +149,12 @@ function loadOverrides() {
           deleted: Array.isArray(parsed.deleted) ? parsed.deleted.filter(id => typeof id === 'string') : [],
           added,
           tracked: [...tracked],
+          roadmapLevel: Object.hasOwn(ROADMAP_LEVELS, parsed.roadmapLevel) ? parsed.roadmapLevel : 'novice',
         };
       }
     }
   } catch { /* corrupt or unavailable storage — start clean */ }
-  return { statuses: {}, deleted: [], added: [], tracked: [] };
+  return { statuses: {}, deleted: [], added: [], tracked: [], roadmapLevel: 'novice' };
 }
 
 function trackTask(id) {
@@ -302,6 +325,105 @@ function renderDashboard() {
 
   refreshIcons();
   initCharts(stats);
+}
+
+// ── Roadmap ──────────────────────────────────────────────
+
+function getRoadmapTasks(cell, level, excludedIds) {
+  const config = ROADMAP_LEVELS[level];
+  const topics = new Set(cell.tags.map(tag => tag.toLowerCase()));
+  return tasks
+    .filter(task => task.platform === 'leetcode'
+      && !excludedIds.has(task.id)
+      && config.difficulties.includes(task.difficulty)
+      && task.tags.some(tag => topics.has(tag.toLowerCase())))
+    .sort((a, b) => {
+      const byDifficulty = diffRank(a) - diffRank(b);
+      return level === 'advanced' ? -byDifficulty || a.title.localeCompare(b.title)
+        : byDifficulty || a.title.localeCompare(b.title);
+    })
+    .slice(0, config.taskLimit);
+}
+
+function renderRoadmap() {
+  const level = overrides.roadmapLevel;
+  const selectedTaskIds = new Set();
+  const cells = ROADMAP_CELLS.map((cell, index) => {
+    const recommended = getRoadmapTasks(cell, level, selectedTaskIds);
+    recommended.forEach(task => selectedTaskIds.add(task.id));
+    const completed = recommended.filter(task => task.status === 'done').length;
+    const positionInRoute = index % 4;
+    return {
+      ...cell,
+      index,
+      row: Math.floor(index / 2) + 1,
+      column: positionInRoute === 0 || positionInRoute === 3 ? 1 : 2,
+      recommended,
+      completed,
+    };
+  });
+  const totalTasks = cells.reduce((count, cell) => count + cell.recommended.length, 0);
+  const completedTasks = cells.reduce((count, cell) => count + cell.completed, 0);
+  const progress = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+  $('content-area').innerHTML = `
+    <div class="space-y-5">
+      <section class="bg-surface border border-border p-5 md:p-6">
+        <div class="flex flex-wrap gap-5 items-end justify-between">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-widest text-accent mb-2">Learning path</p>
+            <h2 class="text-xl font-bold">Algorithm Roadmap</h2>
+            <p class="text-sm text-muted mt-2 max-w-2xl">Work through the topics in order and check off problems as you solve them. Recommendations are selected from the LeetCode catalog for your chosen level.</p>
+          </div>
+          <label class="block">
+            <span class="block text-[10px] text-muted font-mono uppercase tracking-widest mb-1.5">Roadmap level</span>
+            <select id="roadmap-level" class="${CTL}">
+              ${Object.entries(ROADMAP_LEVELS).map(([key, config]) =>
+                `<option value="${key}" ${key === level ? 'selected' : ''}>${escHtml(config.label)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <div class="mt-5">
+          <div class="flex justify-between text-[10px] font-mono uppercase tracking-widest text-muted mb-2">
+            <span>Overall progress</span>
+            <span>${completedTasks} / ${totalTasks} tasks · ${progress}%</span>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${progress}%"></div></div>
+        </div>
+      </section>
+      <div class="roadmap-path">
+        ${cells.map(cell => `
+          <article class="roadmap-cell bg-surface border border-border p-5" style="--roadmap-row:${cell.row};--roadmap-column:${cell.column}">
+            <div class="flex items-start gap-4">
+              <span class="roadmap-step font-mono text-accent">${String(cell.index + 1).padStart(2, '0')}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-semibold">${escHtml(cell.title)}</h3>
+                  <span class="text-[10px] font-mono text-muted uppercase">${cell.completed}/${cell.recommended.length} complete</span>
+                </div>
+                <p class="text-xs text-muted mt-1">${escHtml(cell.description)}</p>
+                <div class="progress-bar-track mt-3"><div class="progress-bar-fill" style="width:${cell.recommended.length ? Math.round(cell.completed / cell.recommended.length * 100) : 0}%"></div></div>
+                <div class="roadmap-tasks mt-4">
+                  ${cell.recommended.length ? cell.recommended.map(task => `
+                    <div class="roadmap-task">
+                      <label class="roadmap-task-check" title="${task.status === 'done' ? 'Mark as unsolved' : 'Mark as solved'}">
+                        <input type="checkbox" data-action="task-status-checkbox" data-id="${escHtml(task.id)}" ${task.status === 'done' ? 'checked' : ''}
+                               aria-label="${task.status === 'done' ? 'Solved' : 'Unsolved'}: ${escHtml(task.title)}">
+                      </label>
+                      <a href="${escHtml(safeUrl(task.link))}" target="_blank" rel="noopener" class="roadmap-task-link">
+                        <span>${escHtml(task.title)}</span>
+                        <i data-lucide="external-link" class="w-3 h-3 flex-shrink-0"></i>
+                      </a>
+                      <span class="${getDifficultyClass(task.difficulty, task.platform)} px-2 py-0.5 text-[10px] font-mono">${escHtml(task.difficulty)}</span>
+                    </div>`).join('') : `
+                    <p class="text-xs font-mono text-muted py-2">No matching problems for this level yet.</p>`}
+                </div>
+              </div>
+            </div>
+          </article>`).join('')}
+      </div>
+    </div>`;
+  refreshIcons();
 }
 
 // ── Platform views ───────────────────────────────────────
@@ -503,6 +625,7 @@ function getDifficultyClass(difficulty, platform) {
 
 function rerenderCurrentTab() {
   if (currentTab === 'dashboard') renderDashboard();
+  else if (currentTab === 'roadmap') renderRoadmap();
   else if (currentTab in PLATFORM_CONFIG) applyFilters(currentTab); // keeps filters + controls
 }
 
@@ -703,6 +826,7 @@ function navigateTo(tab) {
   addBtn.onclick = isPlatform ? () => openModal(tab) : null;
 
   if (tab === 'dashboard') renderDashboard();
+  else if (tab === 'roadmap') renderRoadmap();
   else if (tab === 'faq') renderFAQ();
   else if (isPlatform) renderPlatformTasks(tab);
 }
@@ -737,6 +861,14 @@ async function initApp() {
   });
 
   $('content-area').addEventListener('change', e => {
+    const levelSelect = e.target.closest('#roadmap-level');
+    if (levelSelect) {
+      if (!Object.hasOwn(ROADMAP_LEVELS, levelSelect.value)) return;
+      overrides.roadmapLevel = levelSelect.value;
+      persist();
+      renderRoadmap();
+      return;
+    }
     const checkbox = e.target.closest('[data-action="task-status-checkbox"]');
     if (!checkbox) return;
     const task = tasks.find(item => item.id === checkbox.dataset.id);

@@ -2,7 +2,7 @@
 
 Dashboard for tracking competitive programming progress across LeetCode, Codewars, and Codeforces.
 
-![Dashboard](docs/screenshot.png)
+![Dashboard](docs/image.png)
 
 ## Features
 
@@ -10,6 +10,8 @@ Dashboard for tracking competitive programming progress across LeetCode, Codewar
 - Per-platform progress (completed / not completed)
 - Overall progress donut chart
 - Platform distribution bar chart
+- Guided algorithm roadmap with curated LeetCode tasks for four difficulty levels
+- Roadmap and task completion progress saved in `localStorage`
 - Confetti burst when completing a hard task
 - Task states: `done` and `pending` (all tasks default to `pending`)
 - Default task data is loaded from `data/leetcode_problems.json`, `data/codewars_problems.json`, and `data/codeforces_problems.json`; user changes are saved in `localStorage`
