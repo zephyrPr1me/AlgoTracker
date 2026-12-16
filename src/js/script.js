@@ -78,16 +78,25 @@ function normalizeTask(t) {
   };
 }
 
+const DEFAULT_DATA_FILES = [
+  './data/leetcode_problems.json',
+  './data/codewars_problems.json',
+  './data/codeforces_problems.json',
+];
+
 async function fetchDefaultTasks() {
-  const response = await fetch('./data/tasks.json');
-  if (!response.ok) {
-    throw new Error(`Failed to load data/tasks.json: ${response.status} ${response.statusText}`);
-  }
-  const data = await response.json();
-  if (!Array.isArray(data) || !data.every(isValidTask)) {
-    throw new Error('tasks.json must contain an array of valid tasks.');
-  }
-  return data.map(normalizeTask);
+  const lists = await Promise.all(DEFAULT_DATA_FILES.map(async file => {
+    const response = await fetch(file);
+    if (!response.ok) {
+      throw new Error(`Failed to load ${file}: ${response.status} ${response.statusText}`);
+    }
+    const data = await response.json();
+    if (!Array.isArray(data) || !data.every(isValidTask)) {
+      throw new Error(`${file} must contain an array of valid tasks.`);
+    }
+    return data;
+  }));
+  return lists.flat().map(normalizeTask);
 }
 
 function persist(list) {
@@ -693,7 +702,7 @@ function showStartupError(error) {
   console.error('Failed to initialize the task tracker.', error);
   $('content-area').innerHTML = `
     <p class="text-sm text-red-400">
-      Could not load task data. Check that data/tasks.json is available and valid.
+      Could not load task data. Check that the files in data/ are available and valid.
     </p>`;
 }
 

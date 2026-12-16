@@ -12,7 +12,7 @@ Dashboard for tracking competitive programming progress across LeetCode, Codewar
 - Platform distribution bar chart
 - Confetti burst when completing a hard task
 - Task states: `done` and `pending` (all tasks default to `pending`)
-- Default task data is loaded from `data/tasks.json`; user changes are saved in `localStorage`
+- Default task data is loaded from `data/leetcode_problems.json`, `data/codewars_problems.json`, and `data/codeforces_problems.json`; user changes are saved in `localStorage`
 - Dark theme, responsive layout
 
 ## Project structure
