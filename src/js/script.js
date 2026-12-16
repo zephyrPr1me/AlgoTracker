@@ -36,7 +36,7 @@ const PAGE_TITLES = {
 // ── State ────────────────────────────────────────────────
 
 let tasks = [];
-let overrides = { statuses: {}, deleted: [], added: [] };
+let overrides = { statuses: {}, deleted: [], added: [], tracked: [] };
 const baseStatus = new Map(); // task id → status from the bundled data
 let currentTab = 'dashboard';
 let lastFocused = null;
@@ -110,15 +110,32 @@ function loadOverrides() {
     if (raw !== null) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
+        const statuses = parsed.statuses && typeof parsed.statuses === 'object' ? parsed.statuses : {};
+        const added = Array.isArray(parsed.added)
+          ? parsed.added.filter(isValidTask).map(normalizeTask)
+          : [];
+        const tracked = new Set(Array.isArray(parsed.tracked)
+          ? parsed.tracked.filter(id => typeof id === 'string')
+          : []);
+        // Tasks marked done (or added) are always tracked, even from older data.
+        for (const [id, status] of Object.entries(statuses)) {
+          if (status === 'done') tracked.add(id);
+        }
+        for (const task of added) tracked.add(task.id);
         return {
-          statuses: parsed.statuses && typeof parsed.statuses === 'object' ? parsed.statuses : {},
+          statuses,
           deleted: Array.isArray(parsed.deleted) ? parsed.deleted.filter(id => typeof id === 'string') : [],
-          added: Array.isArray(parsed.added) ? parsed.added.filter(isValidTask).map(normalizeTask) : [],
+          added,
+          tracked: [...tracked],
         };
       }
     }
   } catch { /* corrupt or unavailable storage — start clean */ }
-  return { statuses: {}, deleted: [], added: [] };
+  return { statuses: {}, deleted: [], added: [], tracked: [] };
+}
+
+function trackTask(id) {
+  if (!overrides.tracked.includes(id)) overrides.tracked.push(id);
 }
 
 function persist() {
@@ -144,11 +161,18 @@ function applyOverrides(defaultTasks) {
 
 // ── Stats ────────────────────────────────────────────────
 
+/* Progress only counts the user's tracked tasks (added or touched/marked done),
+   not the whole bundled problem catalog. */
+function getTrackedTasks() {
+  const tracked = new Set(overrides.tracked);
+  return tasks.filter(t => tracked.has(t.id) || t.status === 'done');
+}
+
 function buildStats() {
   const stats = Object.fromEntries(
     PLATFORMS.map(p => [p, { total: 0, done: 0, pending: 0 }])
   );
-  for (const t of tasks) {
+  for (const t of getTrackedTasks()) {
     const s = stats[t.platform];
     s.total++;
     s[t.status]++; // status is normalized on load
@@ -183,7 +207,8 @@ function initCharts(stats) {
   const base = {
     responsive: true,
     maintainAspectRatio: false,
-    animation: { duration: 200 },
+    animation: false,
+    responsiveAnimationDuration: 0,
     plugins: {
       legend: { position: 'bottom', labels: { color: '#a3a3a3', boxWidth: 10, boxHeight: 10, padding: 16 } },
       tooltip: {
@@ -245,19 +270,16 @@ function renderDashboard() {
           <span class="text-[10px] font-mono uppercase tracking-widest text-muted">${cfg.label}</span>
           <i data-lucide="${cfg.icon}" class="w-4 h-4" style="color:${cfg.color}"></i>
         </div>
-        <p class="text-3xl font-bold font-mono">${s.done}<span class="text-sm text-muted font-normal"> / ${s.total}</span></p>
+        <p class="text-3xl font-bold font-mono">${s.done}</p>
         <p class="text-[10px] font-mono uppercase tracking-widest text-muted mt-1 mb-3">solved</p>
         <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%;background:${cfg.color}"></div></div>
-        <div class="flex justify-between mt-2 text-[10px] font-mono text-muted">
-          <span>${s.done} completed</span><span>${s.pending} not completed</span>
-        </div>
       </div>`;
   }).join('');
 
+  const trackedTotal = sumStat(stats, 'done') + sumStat(stats, 'pending');
   const tiles = [
-    { label: 'Completed',     val: sumStat(stats, 'done'),    cls: 'text-accent' },
-    { label: 'Not completed', val: sumStat(stats, 'pending'), cls: 'text-muted' },
-    { label: 'Total',         val: tasks.length,              cls: 'text-white' },
+    { label: 'Completed', val: sumStat(stats, 'done'), cls: 'text-accent' },
+    { label: 'Tracked',   val: trackedTotal,           cls: 'text-white' },
   ].map(t => `
     <div class="bg-surface border border-border p-5">
       <p class="text-3xl font-bold font-mono ${t.cls}">${t.val}</p>
@@ -267,7 +289,7 @@ function renderDashboard() {
   $('content-area').innerHTML = `
     <div class="space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${cards}</div>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-5">${tiles}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">${tiles}</div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-surface border border-border p-5">
           <h3 class="text-[10px] font-mono uppercase tracking-widest text-muted mb-4">Overall progress</h3>
@@ -491,6 +513,7 @@ function setTaskStatus(id, status) {
   const task = tasks.find(t => t.id === id);
   if (!task || task.status === status) return;
   task.status = status;
+  trackTask(id);
   persistStatus(id, status);
   persist();
   updateTotalSolved();
@@ -529,6 +552,7 @@ function deleteTask(id) {
   const addedIndex = overrides.added.findIndex(t => t.id === id);
   if (addedIndex !== -1) overrides.added.splice(addedIndex, 1);
   else if (!overrides.deleted.includes(id)) overrides.deleted.push(id);
+  overrides.tracked = overrides.tracked.filter(tid => tid !== id);
   delete overrides.statuses[id];
   persist();
   updateTotalSolved();
@@ -548,6 +572,7 @@ function addTask(data) {
   };
   tasks.push(task);
   overrides.added.push(task);
+  trackTask(task.id);
   persist();
   updateTotalSolved();
   // Reset filters so the new task is actually visible.

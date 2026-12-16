@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#050505">
 
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
 
 <link rel="stylesheet" href="src/css/style.css">
 
@@ -125,7 +125,9 @@ Add Task
 
 <!-- Dynamic content -->
 <div class="p-6 flex-1" id="content-area">
-<!-- Injected by JS -->
+<div class="bg-surface border border-border p-8 text-center text-muted text-xs font-mono uppercase tracking-widest">
+Loading problems…
+</div>
 </div>
 </main>
 </div>
@@ -183,6 +185,6 @@ Execute
 </div>
 
 <script type="module" src="src/js/script.js"></script>
-<script>lucide.createIcons();</script>
+<script>window.addEventListener('DOMContentLoaded', () => window.lucide?.createIcons());</script>
 </body>
 </html>
