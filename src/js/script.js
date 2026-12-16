@@ -276,10 +276,8 @@ function renderDashboard() {
       </div>`;
   }).join('');
 
-  const trackedTotal = sumStat(stats, 'done') + sumStat(stats, 'pending');
   const tiles = [
     { label: 'Completed', val: sumStat(stats, 'done'), cls: 'text-accent' },
-    { label: 'Tracked',   val: trackedTotal,           cls: 'text-white' },
   ].map(t => `
     <div class="bg-surface border border-border p-5">
       <p class="text-3xl font-bold font-mono ${t.cls}">${t.val}</p>
@@ -289,7 +287,7 @@ function renderDashboard() {
   $('content-area').innerHTML = `
     <div class="space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${cards}</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">${tiles}</div>
+      <div class="grid grid-cols-1 gap-5">${tiles}</div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-surface border border-border p-5">
           <h3 class="text-[10px] font-mono uppercase tracking-widest text-muted mb-4">Overall progress</h3>
